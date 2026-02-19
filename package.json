@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "mongodb": "^7.1.0"
+  },
+  "name": "mcp-mongodb",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "tsc",
+    "demo": "npm run build && node dist/tests/mcpVectorDemo.js",
+    "embeddings": "npm run build && node dist/tests/generateEmbeddings.js",
+    "search": "npm run build && node dist/index.js",
+    "mcp:start": "MDB_MCP_CONNECTION_STRING=\"$DB_URI\" MDB_MCP_VOYAGE_API_KEY=\"$VOYAGE_API_KEY\" npx -y mongodb-mcp-server@latest --readOnly",
+    "mcp:dryrun": "MDB_MCP_CONNECTION_STRING=\"$DB_URI\" MDB_MCP_VOYAGE_API_KEY=\"$VOYAGE_API_KEY\" npx -y mongodb-mcp-server@latest --readOnly --dryRun",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
